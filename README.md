@@ -54,6 +54,7 @@ For InstaPay send `{ "method": "instapay", "reference": "123456", "amount": 1, "
 ## Notes
 
 - The API key stays on the server. It is never written into the HTML or the JavaScript.
+- **Keep your key out of this public repo.** The repo is public. If you fill `Payvo:ApiKey` in `appsettings.json` and commit it, the key is public. Fill it locally only, or use user secrets: `dotnet user-secrets set "Payvo:ApiKey" "YOUR_KEY"` (add a `UserSecretsId` to the csproj first).
 - The sample credits nobody. In `POST /api/payvo/callback`, add your customer's balance using `invoice_id` so a retried callback cannot credit twice.
 - Wallet matching is sender wallet number + amount, so the store currency should be EGP if you want the 1 EGP price to match exactly. InstaPay matches on the reference.
 - Nothing here is production code: no authentication, no database, no retry handling.
